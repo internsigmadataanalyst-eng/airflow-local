@@ -69,7 +69,7 @@ def _stage_location(
     description="Stock saldo + proyeksi stok (dashboard pabrik)",
     schedule="30 8 * * *",
     # Airflow 3 derives the DAG timezone from start_date for a naive cron.
-    start_date=pendulum.datetime(2026, 12, 17, tz="Asia/Jakarta"),
+    start_date=pendulum.datetime(2026, 12, 18, tz="Asia/Jakarta"),
     catchup=False,
     max_active_runs=1,
     default_args=default_args,

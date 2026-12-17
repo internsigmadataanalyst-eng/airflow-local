@@ -1,0 +1,10 @@
+# Python bytecode (present: dags/__pycache__/)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Airflow runtime logs (present: logs/)
+logs/
+
+# Local environment/secrets (present: .env)
+.env

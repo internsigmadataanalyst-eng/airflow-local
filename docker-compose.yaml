@@ -79,7 +79,10 @@ x-airflow-common:
     # The following line can be used to set a custom config file, stored in the local config folder
     AIRFLOW_CONFIG: '/opt/airflow/config/airflow.cfg'
     PYTHONPATH: /opt/airflow/project:/opt/airflow/project/crm_pipelines
+    CRM_PIPELINES_DIR: /opt/airflow/project/crm_pipelines/pipelines
     GOOGLE_APPLICATION_CREDENTIALS: /opt/airflow/secrets/service-account.json
+    # Host output for Pipeline 04 (export_blasting_tmb xlsx)
+    BLASTING_FILES_PATH_TESTING: /opt/airflow/blasting_out
   volumes:
     - ${AIRFLOW_PROJ_DIR:-.}/dags:/opt/airflow/dags
     - ${AIRFLOW_PROJ_DIR:-.}/logs:/opt/airflow/logs
@@ -99,6 +102,8 @@ x-airflow-common:
     # dashboard-pabrik (isolated dashboard_pabrik.* namespace)
     - ../dashboard-pabrik-main/dashboard_pabrik:/opt/airflow/project/dashboard_pabrik
     - "C:/Users/ThinkPad T495s/Documents/ODE/credentials:/opt/airflow/secrets:ro"
+    # Local host folder (Docker Desktop cannot bind-mount Google Drive virtual H: drive reliably)
+    - "C:/Users/ThinkPad T495s/Documents/ODE/PIPELINE/_blasting_tmb_output:/opt/airflow/blasting_out"
   user: "${AIRFLOW_UID:-50000}:0"
   depends_on:
     &airflow-common-depends-on
