@@ -1,0 +1,12 @@
+﻿gspread
+minio
+duckdb
+pyarrow
+pandas
+pandas-gbq
+google-cloud-bigquery
+db-dtypes
+pyyaml
+python-dotenv
+statsmodels
+openpyxl
